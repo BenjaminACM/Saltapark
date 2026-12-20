@@ -1,0 +1,81 @@
+name: Publicar en GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  artifact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/configure-pages@v5
+      - name: Validar Saltapark
+        run: |
+          diff -qr demo dist
+          for file in index.html catalogo.html privacidad.html robots.txt \
+            assets/{site.css,site.js,catalog.js,icon.svg,fredoka.woff2,nunito-sans.woff2} \
+            assets/juego-{0..5}.webp; do
+            test -s "dist/$file"
+          done
+          grep -Fq '<title>Saltapark' dist/index.html
+          grep -Fq 'data-catalog' dist/catalogo.html
+          if grep -riE 'R[ií]e y Salta|rieysalta|rie-y-salta|wa\.me/' dist; then
+            exit 1
+          fi
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    needs: artifact
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/deploy-pages@v4
+        id: deployment
+      - name: Verificar el sitio publicado
+        env:
+          PAGES_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          base_url="${PAGES_URL%/}"
+          test -n "$base_url"
+          echo "Verificando $base_url/"
+          verify() {
+            local path="$1" expected="$2" result="$RUNNER_TEMP/public-file"
+            for attempt in {1..12}; do
+              if curl --max-time 20 -fsSL "$base_url/$path" -o "$result" &&
+                cmp -s "$expected" "$result"; then
+                return 0
+              fi
+              sleep 5
+            done
+            echo "::error::La respuesta pública no coincide con $expected"
+            return 1
+          }
+
+          verify "" dist/index.html
+          grep -Fq '<title>Saltapark' "$RUNNER_TEMP/public-file"
+          if grep -Fiq 'Ríe y Salta' "$RUNNER_TEMP/public-file"; then
+            exit 1
+          fi
+          for file in dist/* dist/assets/*; do
+            if [ -f "$file" ]; then
+              verify "${file#dist/}" "$file"
+            fi
+          done
