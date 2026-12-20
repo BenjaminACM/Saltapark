@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; form-action 'none'; connect-src 'self'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saltapark | Demo de juegos para fiestas</title>
+<meta name="description" content="Explora el catálogo ficticio de Saltapark, combina juegos y simula una cotización sin enviar datos.">
+<meta name="theme-color" content="#f7fbf4">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CL">
+<meta property="og:title" content="Saltapark | Ideas para fiestas infantiles · Demo">
+<meta property="og:description" content="Imagina una fiesta con castillos y toboganes en esta demo interactiva.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Saltapark | Ideas para fiestas infantiles · Demo">
+<meta name="twitter:description" content="Elige tus juegos y prueba una cotización ficticia.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<script type="module" src="assets/site.js"></script>
+<script type="module" src="assets/globos.js"></script>
+
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="info-bar" aria-label="Información de Saltapark" role="region">
+  <div class="info-window" tabindex="0" aria-label="Mensajes de Saltapark">
+    <div class="info-track">
+      <ul class="info-messages">
+        <li>✨ Demo · Datos ficticios</li>
+        <li>🎈 ¿Castillo de cuento o pista de obstáculos?</li>
+        <li>🏰 Castillos, toboganes y juegos acuáticos</li>
+        <li>🌈 Arma una fiesta a tu medida</li>
+        <li>📲 Prueba el simulador sin enviar datos</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<header class="header">
+  <div class="wrap nav">
+    <a class="brand" href="./" aria-label="Saltapark, Juegos Inflables, inicio"><span class="demo-logo">Salta<b>park</b><small>Juegos Inflables</small></span></a>
+    <button class="menu plain" type="button" aria-expanded="false" aria-controls="navigation">Menú</button>
+    <nav id="navigation" aria-label="Principal"><a href="catalogo.html">Juegos</a><a href="./#promociones">Promociones</a><a href="./#galeria">Momentos</a><a href="./#nosotros">Nosotros</a><a href="./#contacto">Contacto</a></nav>
+    <div class="nav-actions"><button class="btn light cart-toggle" type="button" data-cart-toggle aria-haspopup="dialog" aria-controls="quote-cart" aria-label="Abrir carrito de ejemplo, 0 juegos" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 8h14l1 13H4L5 8Zm4 2V6a3 3 0 0 1 6 0v4"/></svg>
+  <span data-cart-count aria-hidden="true">0</span>
+</button>
+<a class="btn dark topcta" href="./#cotizar">Simular cotización <span class="arrow" aria-hidden="true"></span></a></div>
+  </div>
+</header>
+<main id="contenido" class="home">
+  <section id="inicio" class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow hero-badge"><span aria-hidden="true">●</span> Demo · Saltapark</p>
+        <div class="helium">
+          <h1>
+            <span>La diversión comienza aquí.</span>
+            <img src="assets/titulo-globos.webp" width="1731" height="909" alt="" fetchpriority="high">
+          </h1>
+          <div class="helium-stage" hidden>
+            <svg aria-hidden="true" viewBox="0 0 1731 909" fill="none">
+              <path stroke="#406685" stroke-opacity=".42" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="865" cy="934" r="15" fill="#ffcf58" stroke="#b87b18" stroke-width="3"/>
+            </svg>
+            <canvas tabindex="0" role="group" aria-label="Globos interactivos" aria-describedby="helium-help"></canvas>
+            <div class="tap-hint" aria-hidden="true">
+              <svg viewBox="0 0 68 80" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <g class="tap-rings" stroke="#186d97" stroke-width="2">
+                  <circle cx="26" cy="17" r="8"/>
+                  <circle cx="26" cy="17" r="15"/>
+                </g>
+                <g class="tap-hand" stroke="#243954" stroke-width="2.6">
+                  <path fill="white" d="M20 44 19 20C18 10 31 9 32 19L33 33Q38 27 44 34Q51 30 55 38C66 35 68 51 57 65L55 69H29C25 61 15 59 8 48C3 39 13 34 20 44Z"/>
+                  <path fill="#d7edff" stroke="none" d="M25 56Q42 67 60 53L54 67H30Z"/>
+                  <path d="M33 33 34 41M44 34 45 42M55 38 55 44M20 44 25 49"/>
+                  <rect x="26" y="65" width="33" height="11" rx="5.5" fill="white"/>
+                </g>
+              </svg>
+              <span>¡Toca los globos!</span>
+            </div>
+            <span id="helium-help">Arrastra o toca dos veces para explotar. Usa las flechas para elegir una letra y Entrar o Espacio para explotarla.</span>
+            <button type="button" aria-label="Sonido de globos" aria-pressed="false" title="Activar sonido">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9h4l5-4v14l-5-4H3z"/>
+                <path class="off" d="m16 10 5 5m0-5-5 5"/>
+                <path class="on" d="M16 8q4 4 0 8m3-11q7 7 0 14"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <p class="lede">En Saltapark puedes combinar castillos, pistas de agua y circuitos para imaginar tu fiesta ideal.</p>
+        <div class="actions"><a class="btn dark" href="catalogo.html">Explorar juegos <span class="arrow" aria-hidden="true"></span></a><a class="btn light" href="#cotizar">Simular cotización</a></div>
+        <p class="location">Cumpleaños · Fiestas escolares · Encuentros familiares</p>
+      </div>
+      <figure class="hero-photo">
+        <img src="assets/juego-0.webp" width="1280" height="960" alt="Castillo Prisma con resbalín" fetchpriority="high">
+        <figcaption>Castillo Prisma</figcaption>
+      </figure>
+    </div>
+    <svg class="rainbow-wave" viewBox="0 0 1440 75" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <defs><path id="wave" d="M-10 19 C430 -23 850 81 1450 19" /></defs>
+      <use href="#wave" class="band-grass"/><use href="#wave" class="band-sky" y="7"/><use href="#wave" class="band-sun" y="14"/><use href="#wave" class="band-pink" y="21"/><use href="#wave" class="band-violet" y="28"/>
+    </svg>
+  </section>
+  <section class="wrap section" id="juegos">
+    <div class="section-head"><div><p class="eyebrow">Categorías de juego</p><h2>Explora nuevas formas de jugar.</h2></div><p>Elige una categoría para ver qué juegos incluye.</p></div>
+    <div class="category-grid" data-categories></div>
+    <div class="category-more" data-category-more></div>
+  </section>
+  <section class="soft" id="destacados" data-catalog data-showcase>
+    <div class="wrap section"><div class="section-head"><div><p class="eyebrow">Selección destacada</p><h2>Encuentra la aventura perfecta.</h2></div><a class="btn light" href="catalogo.html">Ver todos los juegos <span class="arrow" aria-hidden="true"></span></a></div><div class="filters">
+      <label>Ciudad <select name="city"><option value="bahia">Bahía Sol</option><option value="valle">Valle Azul</option></select></label>
+      <label>Buscar <input name="search" type="search" placeholder="Ej. tobogán"></label>
+      <label>Categoría <select name="category"></select></label>
+    </div>
+    <div class="selection-bar"><p data-count role="status"></p><a class="btn light" data-quote-link href="#cotizar">Ir al simulador</a></div>
+    <div class="products" data-results></div>
+    <noscript><p><a href="catalogo.html">Abrir el catálogo</a></p></noscript></div>
+  </section>
+  <section class="wrap section" id="promociones">
+    <div class="promo"><div><p class="eyebrow">Promociones y packs</p><h2>Una celebración llena de aventuras.</h2><p>Cada pack reúne dos juegos. Compara las combinaciones y elige la que mejor encaje con tu fiesta.</p><a class="btn dark" href="catalogo.html?ciudad=bahia&amp;categoria=packs">Consultar packs</a></div><div class="promo-feature" data-promo-feature></div></div><div class="products promo-products" data-packs></div>
+  </section>
+  <section class="wrap section" id="galeria">
+    <div class="section-head"><div><p class="eyebrow">Galería de juegos</p><h2>Momentos para disfrutar.</h2></div><a class="btn light" href="catalogo.html">Ver catálogo <span class="arrow" aria-hidden="true"></span></a></div>
+    <div class="gallery" data-gallery></div>
+  </section>
+  <section class="benefits" id="nosotros"><div class="wrap section">
+    <div class="section-head"><div><p class="eyebrow">Saltapark</p><h2>Cada celebración tiene su magia.</h2></div><p>¿Una tarde de agua o un cumpleaños de cuento? Prueba distintas combinaciones según la edad del grupo y el espacio que tengas.</p></div>
+    <ul class="benefit-grid">
+      <li><span class="benefit-icon tone-0" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4L12 3Z"/></svg></span><h3>Por edad</h3><p>Usa el filtro de edad para comparar opciones para tu grupo.</p></li>
+      <li><span class="benefit-icon tone-1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5M8 16l8-8"/></svg></span><h3>Por tamaño</h3><p>Revisa las medidas de cada juego e imagina cómo quedaría en tu patio.</p></li>
+      <li><span class="benefit-icon tone-2" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11h-9l-5 4v-4H4zM8 10h8"/></svg></span><h3>A tu gusto</h3><p>Mezcla juegos sueltos y packs en el carrito para crear tu propia selección.</p></li>
+    </ul>
+  </div></section>
+  <section hidden id="opiniones"><div class="wrap section"><h2>Opiniones de clientes</h2><div data-reviews></div></div></section>
+  <section class="wrap section" id="cobertura"><p class="eyebrow">Ciudades ficticias</p><h2>Llevamos la alegría a tu celebración.</h2>
+    <div class="cities"><a href="catalogo.html?ciudad=valle"><span class="eyebrow">Zona interior</span><strong>Valle Azul</strong><p>Descubre el circuito y los castillos del valle.</p><small class="btn light">Ver juegos de Valle Azul</small></a><a href="catalogo.html?ciudad=bahia"><span class="eyebrow">Zona costera</span><strong>Bahía Sol</strong><p>Prueba una fiesta de agua con el pack Verano.</p><small class="btn light">Explorar juegos de Bahía Sol</small></a></div>
+  </section>
+  <section class="questions" id="preguntas"><div class="wrap section split"><div><p class="eyebrow">Preguntas frecuentes</p><h2>Resolvemos tus dudas.</h2></div><div class="faq">
+    <details open><summary>¿Cómo pruebo una cotización?</summary><p>Elige una ciudad, agrega juegos y completa el formulario con datos ficticios para ver el resumen.</p></details>
+    <details><summary>¿Puedo reservar?</summary><p>Esta demo no realiza reservas ni envía mensajes. Los precios y las medidas son ilustrativos.</p></details>
+    <details><summary>¿Cómo cambio mi selección?</summary><p>Abre el carrito para quitar juegos o vaciar la selección de tu ciudad.</p></details>
+    </div></div></section>
+  <section class="quote" id="cotizar"><div class="wrap section split"><div><p class="eyebrow">Simulador de cotización</p><h2>Organiza una celebración especial.</h2><p>Prueba cómo quedaría tu cotización con una fecha y un lugar de ejemplo.</p>
+    <ol class="steps quote-steps" id="proceso">
+      <li><h3>Elige tu ciudad</h3><p>Selecciona Valle Azul o Bahía Sol.</p></li>
+      <li><h3>Elige los juegos</h3><p>Agrega las opciones que te interesan.</p></li>
+      <li><h3>Completa la simulación</h3><p>Usa una fecha, una hora y un sector ficticios.</p></li>
+      <li><h3>Revisa el resumen</h3><p>La simulación termina aquí, sin envío ni reserva.</p></li>
+    </ol>
+    <p></p></div><form id="quote-form" aria-labelledby="quote-title">
+    <h3 id="quote-title" tabindex="-1">Datos de ejemplo</h3>
+    <label>Ciudad <select name="city" required><option value="">Elige una ciudad</option><option value="valle">Valle Azul</option><option value="bahia">Bahía Sol</option></select></label>
+    <div data-selection aria-live="polite"></div>
+    <div class="form-row"><label>Fecha del evento <input name="date" type="date" required></label><label>Hora <input name="time" type="time" required></label></div>
+    <label>Sector o comuna <input name="area" placeholder="¿Dónde será la celebración?" required maxlength="100"></label>
+    <label>Nombre (opcional) <input name="name" autocomplete="off" maxlength="80"></label>
+    <label>Consultas adicionales (opcional) <textarea name="notes" rows="3" maxlength="500"></textarea></label>
+    <p class="fine">Usa datos ficticios. Consulta nuestra <a href="privacidad.html">política de privacidad</a>.</p>
+    <p class="fine">Simulación sin envío ni reserva.</p>
+    <button class="btn dark" type="submit">Ver resumen</button>
+    <p class="fine" data-quote-status role="status" hidden></p>
+    <noscript></noscript>
+  </form></div></section>
+</main>
+<footer class="footer" id="contacto"><div class="wrap footer-grid">
+<div><a class="brand" href="./"><span class="demo-logo">Salta<b>park</b><small>Juegos Inflables</small></span></a><p>Un catálogo de ejemplo para imaginar fiestas infantiles.</p></div>
+<div><h2>Explora</h2><a href="catalogo.html">Juegos</a><a href="#promociones">Promociones</a><a href="#cobertura">Cobertura</a><a href="catalogo.html?categoria=castillos">Castillos</a><a href="catalogo.html?categoria=acuaticos">Acuáticos</a><a href="privacidad.html">Privacidad</a></div>
+<div><h2>Demostración</h2><p>Marca, ciudades y tarifas ficticias. Imágenes generadas con IA.</p></div>
+</div>
+<div class="wrap footer-bottom"><p class="footer-credit">Hecho por <a href="https://www.instagram.com/ia.bcm/" target="_blank" rel="noopener noreferrer"><strong>BCM</strong></a></p>
+</div>
+</footer>
+<dialog id="details-dialog" aria-labelledby="detail-title"><button class="btn light close" type="button" data-close>Cerrar</button><div data-detail></div></dialog>
+<dialog id="quote-cart" class="cart" aria-labelledby="cart-title">
+  <div class="cart-head">
+    <h2 id="cart-title">Tu selección de ejemplo</h2>
+    <button class="btn light" type="button" data-cart-close autofocus>Cerrar</button>
+  </div>
+  <div class="cart-items" data-cart-items></div>
+  <div class="cart-actions">
+    <label data-cart-city-field hidden>Ciudad de la simulación <select data-cart-city></select></label>
+    <button class="btn dark" type="button" data-cart-continue>Continuar simulación</button>
+    <button class="btn light" type="button" data-cart-clear>Vaciar selección</button>
+  </div>
+</dialog>
+<p class="quote-notice" data-quote-notice role="status"></p>
+</body>
+</html>
